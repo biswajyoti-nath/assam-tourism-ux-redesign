@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Book Your Stay | Awesome Assam — Government of Assam</title>
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    .booking-page { background: var(--clr-bg-light); min-height: 100vh; padding: var(--s-8) 0; }
+    .booking-grid { display: grid; grid-template-columns: 1fr 380px; gap: var(--s-8); }
+
+    .booking-section { background: white; border: 1px solid var(--clr-border); border-radius: var(--r-xl); padding: var(--s-6); margin-bottom: var(--s-5); }
+    .booking-section h2 { font-size: 17px; font-weight: 700; margin-bottom: var(--s-5); display: flex; align-items: center; gap: var(--s-3); }
+    .section-num { width: 28px; height: 28px; border-radius: 50%; background: var(--clr-primary); color: white; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 700; flex-shrink: 0; }
+
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s-4); }
+    .form-section { margin-bottom: var(--s-5); }
+    .form-section h3 { font-size: 14px; font-weight: 600; color: var(--clr-text-muted); margin-bottom: var(--s-4); text-transform: uppercase; letter-spacing: .04em; }
+
+    .payment-methods { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--s-3); margin-bottom: var(--s-5); }
+    .payment-method { border: 1.5px solid var(--clr-border); border-radius: var(--r-md); padding: var(--s-4); display: flex; flex-direction: column; align-items: center; gap: var(--s-2); cursor: pointer; transition: var(--t-fast); }
+    .payment-method:hover, .payment-method.active { border-color: var(--clr-primary); background: #F0F8F4; }
+    .payment-method.active { border-color: var(--clr-primary); }
+    .payment-icon { font-size: 26px; }
+    .payment-label { font-size: 12px; font-weight: 600; color: var(--clr-text-main); }
+
+    .upi-field { display: flex; gap: var(--s-3); }
+    .upi-field input { flex: 1; }
+
+    .summary-card { background: white; border: 1px solid var(--clr-border); border-radius: var(--r-xl); padding: var(--s-6); position: sticky; top: 120px; }
+    .summary-img { width: 100%; aspect-ratio: 16/9; object-fit: cover; border-radius: var(--r-md); margin-bottom: var(--s-4); }
+    .summary-row { display: flex; justify-content: space-between; font-size: 14px; margin-bottom: var(--s-3); }
+    .summary-row.total { font-weight: 700; font-size: 16px; border-top: 2px solid var(--clr-border); padding-top: var(--s-4); margin-top: var(--s-3); }
+    .summary-divider { border: none; border-top: 1px solid var(--clr-border); margin: var(--s-4) 0; }
+
+    .trust-row { display: flex; gap: var(--s-3); margin-top: var(--s-4); flex-wrap: wrap; }
+    .trust-item { display: flex; align-items: center; gap: var(--s-2); font-size: 12px; color: var(--clr-text-muted); }
+
+    .coupon-row { display: flex; gap: var(--s-3); }
+    .coupon-row input { flex: 1; }
+
+    /* Confirmation overlay */
+    .confirmation-overlay { display: none; position: fixed; inset: 0; background: rgba(0,0,0,.5); z-index: 2000; align-items: center; justify-content: center; }
+    .confirmation-overlay.show { display: flex; }
+    .confirmation-box { background: white; border-radius: var(--r-xl); padding: var(--s-10); max-width: 480px; width: 90%; text-align: center; box-shadow: var(--shadow-xl); }
+    .confirmation-icon { font-size: 64px; margin-bottom: var(--s-5); animation: popIn .4s ease; }
+    @keyframes popIn { from{transform:scale(0)} to{transform:scale(1)} }
+    .confirmation-box h2 { font-size: 24px; font-weight: 800; margin-bottom: var(--s-3); }
+    .booking-id { background: var(--clr-bg-light); border-radius: var(--r-md); padding: var(--s-4); font-size: 18px; font-weight: 700; color: var(--clr-primary); letter-spacing: .1em; margin: var(--s-5) 0; }
+    .conf-detail { font-size: 14px; color: var(--clr-text-muted); line-height: 1.8; }
+  </style>
+</head>
+<body>
+
+  <!-- GOV BAR -->
+  <div class="gov-bar">
+    <div class="gov-bar__inner">
+      <div class="gov-bar__logo">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/5/55/Emblem_of_India.svg" alt="Government of India Emblem" class="gov-bar__emblem">
+        <span>Government of Assam</span><span class="gov-bar__sep">|</span><span class="gov-bar__dept" title="Department of Tourism &amp; Assam Tourism Development Corporation">Dept. of Tourism &amp; ATDC</span>
+      </div>
+      <div class="gov-bar__controls">
+        <div class="gov-bar__a11y"><button class="a11y-btn" onclick="setFont('small')">A-</button><button class="a11y-btn" onclick="setFont('normal')">A</button><button class="a11y-btn" onclick="setFont('large')">A+</button></div>
+        <div class="gov-bar__lang"><select aria-label="Language"><option>English</option><option>অসমীয়া</option></select></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- NAV -->
+  <nav class="main-nav">
+    <div class="main-nav__inner">
+      <a href="index.html" class="main-nav__logo"><div><span>Awesome<span> Assam</span></span><span class="main-nav__logo-sub">Official Tourism Portal</span></div></a>
+      <ul class="main-nav__links"><li><a href="index.html">Home</a></li><li><a href="search.html">Stay</a></li></ul>
+      <div class="main-nav__actions"><a href="dashboard.html" class="btn btn-ghost btn-sm">My Bookings</a></div>
+    </div>
+  </nav>
+
+  <div class="booking-page">
+    <div class="container">
+      <nav class="breadcrumb mb-6">
+        <a href="index.html">Home</a><span class="breadcrumb__sep">›</span>
+        <a href="property.html">Kaziranga Safari Lodge</a><span class="breadcrumb__sep">›</span>
+        <span class="breadcrumb__current">Booking</span>
+      </nav>
+
+      <!-- STEP INDICATOR -->
+      <div class="steps mb-6">
+        <div class="step done"><div class="step__num">✓</div><div class="step__label">Select Room</div></div>
+        <div class="step-line"></div>
+        <div class="step active"><div class="step__num">2</div><div class="step__label">Your Details</div></div>
+        <div class="step-line"></div>
+        <div class="step"><div class="step__num">3</div><div class="step__label">Payment</div></div>
+        <div class="step-line"></div>
+        <div class="step"><div class="step__num">4</div><div class="step__label">Confirmation</div></div>
+      </div>
+
+      <div class="booking-grid">
+        <!-- LEFT: FORM -->
+        <div>
+          <!-- GUEST DETAILS -->
+          <div class="booking-section">
+            <h2><span class="section-num">1</span> Guest Details</h2>
+            <div class="alert alert-info mb-6">
+              <span>ℹ️</span><span style="font-size:13px">Aadhaar-linked DigiLocker login pre-fills your information securely. <a href="#" style="color:var(--clr-primary);text-decoration:underline">Sign in with DigiLocker</a></span>
+            </div>
+            <div class="form-section">
+              <h3>Primary Guest</h3>
+              <div class="form-row mb-4">
+                <div class="form-group">
+                  <label class="form-label" for="fname">First Name *</label>
+                  <input class="form-control" type="text" id="fname" placeholder="Enter first name" required>
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="lname">Last Name *</label>
+                  <input class="form-control" type="text" id="lname" placeholder="Enter last name" required>
+                </div>
+              </div>
+              <div class="form-row mb-4">
+                <div class="form-group">
+                  <label class="form-label" for="email">Email Address *</label>
+                  <input class="form-control" type="email" id="email" placeholder="name@example.com" required>
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="phone">Mobile Number *</label>
+                  <input class="form-control" type="tel" id="phone" placeholder="+91 XXXXX XXXXX" required>
+                </div>
+              </div>
+              <div class="form-row">
+                <div class="form-group">
+                  <label class="form-label" for="id-type">ID Proof Type *</label>
+                  <select class="form-control" id="id-type" required>
+                    <option value="">Select ID type</option>
+                    <option>Aadhaar Card</option>
+                    <option>Passport</option>
+                    <option>Voter ID</option>
+                    <option>Driving Licence</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="id-num">ID Number *</label>
+                  <input class="form-control" type="text" id="id-num" placeholder="XXXX XXXX XXXX" required>
+                </div>
+              </div>
+            </div>
+            <div class="form-section">
+              <h3>Stay Details</h3>
+              <div class="form-row mb-4">
+                <div class="form-group">
+                  <label class="form-label">Arrival Time (Approx.)</label>
+                  <select class="form-control" aria-label="Arrival time">
+                    <option>12:00 PM – 2:00 PM</option><option>2:00 PM – 4:00 PM</option><option>4:00 PM – 6:00 PM</option><option>After 6:00 PM</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Total Guests</label>
+                  <select class="form-control" aria-label="Total guests">
+                    <option>2 Adults</option><option>2 Adults, 1 Child</option><option>4 Adults</option>
+                  </select>
+                </div>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="special">Special Requests (Optional)</label>
+                <textarea class="form-control" id="special" rows="3" placeholder="Accessibility needs, dietary requirements, early check-in requests…"></textarea>
+              </div>
+            </div>
+          </div>
+
+          <!-- PAYMENT -->
+          <div class="booking-section">
+            <h2><span class="section-num">2</span> Payment Method</h2>
+            <div class="payment-methods">
+              <div class="payment-method active" onclick="selectPayment(this)" id="upi-tab">
+                <span class="payment-icon">📱</span>
+                <span class="payment-label">UPI</span>
+              </div>
+              <div class="payment-method" onclick="selectPayment(this)" id="card-tab">
+                <span class="payment-icon">💳</span>
+                <span class="payment-label">Debit/Credit Card</span>
+              </div>
+              <div class="payment-method" onclick="selectPayment(this)" id="nb-tab">
+                <span class="payment-icon">🏦</span>
+                <span class="payment-label">Net Banking</span>
+              </div>
+              <div class="payment-method" onclick="selectPayment(this)" id="wallet-tab">
+                <span class="payment-icon">👝</span>
+                <span class="payment-label">Wallets</span>
+              </div>
+            </div>
+
+            <!-- UPI PANEL -->
+            <div id="panel-upi">
+              <div class="alert alert-success mb-4">
+                <span>🔒</span><span style="font-size:13px">Payments processed securely via NIC ePay Gateway. Compliant with RBI guidelines.</span>
+              </div>
+              <div class="form-group mb-4">
+                <label class="form-label">UPI ID</label>
+                <div class="upi-field">
+                  <input class="form-control" type="text" placeholder="yourname@upi" aria-label="UPI ID">
+                  <button class="btn btn-outline">Verify</button>
+                </div>
+              </div>
+              <p style="text-align:center;font-size:13px;color:var(--clr-text-muted);margin-bottom:var(--s-4)">— OR scan QR code —</p>
+              <div style="width:140px;height:140px;background:var(--clr-bg-light);border:2px dashed var(--clr-border);border-radius:var(--r-lg);margin:0 auto;display:flex;align-items:center;justify-content:center;font-size:12px;color:var(--clr-text-muted)">QR CODE</div>
+            </div>
+
+            <!-- COUPON -->
+            <div style="margin-top:var(--s-5);padding-top:var(--s-5);border-top:1px solid var(--clr-border)">
+              <label class="form-label" for="coupon">Coupon / Promo Code</label>
+              <div class="coupon-row">
+                <input class="form-control" type="text" id="coupon" placeholder="Enter coupon code">
+                <button class="btn btn-outline">Apply</button>
+              </div>
+            </div>
+
+            <!-- TERMS -->
+            <div style="margin-top:var(--s-5)">
+              <label class="checkbox-item" style="align-items:flex-start;gap:var(--s-3)">
+                <input type="checkbox" required style="margin-top:3px">
+                <span style="font-size:13px;color:var(--clr-text-muted)">I agree to the <a href="#" style="color:var(--clr-primary);text-decoration:underline">Terms &amp; Conditions</a>, <a href="#" style="color:var(--clr-primary);text-decoration:underline">Cancellation Policy</a>, and <a href="#" style="color:var(--clr-primary);text-decoration:underline">Privacy Policy</a> of the Assam Tourism Development Corporation.</span>
+              </label>
+            </div>
+
+            <button class="btn btn-primary btn-lg btn-block" style="margin-top:var(--s-5)" onclick="showConfirmation()">
+              🔒 Pay ₹14,817 Securely
+            </button>
+            <div class="trust-row">
+              <div class="trust-item">✅ SSL Encrypted</div>
+              <div class="trust-item">🔒 NIC ePay Secured</div>
+              <div class="trust-item">↩️ Free Cancellation</div>
+              <div class="trust-item">📄 Instant Voucher</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- RIGHT: SUMMARY -->
+        <div>
+          <div class="summary-card">
+            <img class="summary-img" src="assets/hero-kaziranga.png" alt="Kaziranga Safari Lodge">
+            <div style="margin-bottom:var(--s-3)">
+              <span class="badge badge-verified mb-2">✓ Govt Verified</span>
+              <h3 style="font-size:16px;font-weight:700;margin-top:var(--s-2)">Kaziranga Safari Lodge</h3>
+              <p style="font-size:12px;color:var(--clr-text-muted)">📍 Kohora, Kaziranga National Park</p>
+            </div>
+            <hr class="summary-divider">
+            <div class="summary-row"><span>Check-in</span><span style="font-weight:600">Fri, 15 Aug 2026</span></div>
+            <div class="summary-row"><span>Check-out</span><span style="font-weight:600">Mon, 18 Aug 2026</span></div>
+            <div class="summary-row"><span>Duration</span><span style="font-weight:600">3 Nights</span></div>
+            <div class="summary-row"><span>Guests</span><span style="font-weight:600">2 Adults</span></div>
+            <div class="summary-row"><span>Room</span><span style="font-weight:600">Jungle View Deluxe</span></div>
+            <hr class="summary-divider">
+            <div class="summary-row"><span>₹4,200 × 3 nights</span><span>₹12,600</span></div>
+            <div class="summary-row"><span>ATDC Service fee</span><span>₹630</span></div>
+            <div class="summary-row"><span>GST (12%)</span><span>₹1,587</span></div>
+            <div class="summary-row total"><span>Total Amount</span><span style="color:var(--clr-primary)">₹14,817</span></div>
+            <div class="alert alert-warning" style="margin-top:var(--s-4)">
+              <span>↩️</span><span style="font-size:12px">Free cancellation until 13 Aug 2026 (48 hrs before check-in)</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CONFIRMATION MODAL -->
+  <div class="confirmation-overlay" id="conf-overlay" role="dialog" aria-modal="true" aria-label="Booking Confirmation">
+    <div class="confirmation-box">
+      <div class="confirmation-icon">✅</div>
+      <h2>Booking Confirmed!</h2>
+      <p style="font-size:14px;color:var(--clr-text-muted)">Your stay at Kaziranga Safari Lodge has been successfully booked.</p>
+      <div class="booking-id">ASM-KZR-2026-84921</div>
+      <p class="conf-detail">
+        📧 Confirmation sent to your email<br>
+        📱 SMS voucher sent to +91 XXXXX XXXXX<br>
+        🗓️ Check-in: 15 Aug 2026 · Check-out: 18 Aug 2026<br>
+        💳 ₹14,817 paid via UPI
+      </p>
+      <div style="display:flex;gap:var(--s-3);justify-content:center;margin-top:var(--s-6)">
+        <a href="dashboard.html" class="btn btn-primary">View My Bookings</a>
+        <button class="btn btn-outline" onclick="document.getElementById('conf-overlay').classList.remove('show')">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <footer class="gov-footer">
+    <div class="gov-footer__bottom"><div class="gov-footer__bottom-inner">
+      <span>&copy; 2026 ATDC | Government of Assam.</span>
+      <div style="display:flex;gap:24px"><a href="#">Privacy</a><a href="#">Accessibility</a></div>
+    </div></div>
+  </footer>
+
+  <script>
+    function setFont(s){document.body.style.fontSize={small:'13px',normal:'15px',large:'18px'}[s];}
+    function selectPayment(el){document.querySelectorAll('.payment-method').forEach(p=>p.classList.remove('active'));el.classList.add('active');}
+    function showConfirmation(){document.getElementById('conf-overlay').classList.add('show');}
+  </script>
+</body>
+</html>

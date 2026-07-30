@@ -1,0 +1,23 @@
+# LaTeX Build Artifacts
+*.aux
+*.log
+*.out
+*.toc
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+*.pdfsync
+
+# Temporary files
+.DS_Store
+*~
+*.swp
+*.bak
+
+# Node/NPM (just in case)
+node_modules/
+.env
+
+# Editor directories and files
+.vscode/
+.idea/

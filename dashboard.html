@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Dashboard | Awesome Assam — Government of Assam</title>
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    .dash-layout { display: grid; grid-template-columns: 240px 1fr; min-height: calc(100vh - 104px); }
+    .dash-main { background: var(--clr-off-white); padding: var(--s-8); }
+    .booking-item { background: white; border: 1px solid var(--clr-border); border-radius: var(--r-xl); overflow: hidden; margin-bottom: var(--s-4); display: grid; grid-template-columns: 180px 1fr auto; transition: var(--t-fast); }
+    .booking-item:hover { box-shadow: var(--shadow-md); }
+    .booking-item img { width: 180px; height: 100%; min-height: 130px; object-fit: cover; }
+    .booking-item__body { padding: var(--s-5); }
+    .booking-item__title { font-size: 16px; font-weight: 700; margin-bottom: var(--s-2); }
+    .booking-item__meta { font-size: 13px; color: var(--clr-text-muted); display: flex; flex-wrap: wrap; gap: var(--s-3); margin-bottom: var(--s-3); }
+    .booking-item__actions { padding: var(--s-5); border-left: 1px solid var(--clr-border); display: flex; flex-direction: column; gap: var(--s-3); justify-content: center; min-width: 160px; }
+    .wishlist-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--s-4); }
+    .profile-form { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s-4); }
+    .avatar-circle { width: 80px; height: 80px; border-radius: 50%; background: var(--clr-primary); color: white; display: flex; align-items: center; justify-content: center; font-size: 28px; font-weight: 700; margin-bottom: var(--s-4); }
+    .activity-feed { }
+    .activity-item { display: flex; gap: var(--s-4); padding: var(--s-4) 0; border-bottom: 1px solid var(--clr-border); align-items: flex-start; }
+    .activity-item:last-child { border-bottom: none; }
+    .activity-icon { width: 36px; height: 36px; border-radius: 50%; background: var(--clr-bg-light); display: flex; align-items: center; justify-content: center; font-size: 18px; flex-shrink: 0; }
+    .activity-text { font-size: 14px; }
+    .activity-time { font-size: 12px; color: var(--clr-text-muted); margin-top: 2px; }
+  </style>
+</head>
+<body>
+
+  <!-- GOV BAR -->
+  <div class="gov-bar">
+    <div class="gov-bar__inner">
+      <div class="gov-bar__logo">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/5/55/Emblem_of_India.svg" alt="Government of India Emblem" class="gov-bar__emblem">
+        <span>Government of Assam</span><span class="gov-bar__sep">|</span><span class="gov-bar__dept" title="Department of Tourism &amp; Assam Tourism Development Corporation">Dept. of Tourism &amp; ATDC</span>
+      </div>
+      <div class="gov-bar__controls">
+        <div class="gov-bar__a11y"><button class="a11y-btn" onclick="setFont('small')">A-</button><button class="a11y-btn" onclick="setFont('normal')">A</button><button class="a11y-btn" onclick="setFont('large')">A+</button></div>
+        <div class="gov-bar__lang"><select aria-label="Language"><option>English</option><option>অসমীয়া</option></select></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- NAV -->
+  <nav class="main-nav">
+    <div class="main-nav__inner">
+      <a href="index.html" class="main-nav__logo"><div><span>Awesome<span> Assam</span></span><span class="main-nav__logo-sub">Official Tourism Portal</span></div></a>
+      <ul class="main-nav__links"><li><a href="index.html">Home</a></li><li><a href="search.html">Stay</a></li><li><a href="index.html#packages">Packages</a></li></ul>
+      <div class="main-nav__actions"><a href="index.html" class="btn btn-ghost btn-sm">← Back to Portal</a><a href="#" class="btn btn-outline btn-sm">Sign Out</a></div>
+    </div>
+  </nav>
+
+  <!-- DASHBOARD -->
+  <div class="dash-layout">
+    <!-- SIDEBAR -->
+    <aside class="dash-sidebar" aria-label="Dashboard navigation">
+      <div class="dash-sidebar__logo">
+        <h2>Tourist Dashboard</h2>
+        <p>Logged in as Rahul Sharma</p>
+      </div>
+      <div class="dash-nav-section">Account</div>
+      <button class="dash-nav-item active" onclick="showTab('bookings',this)">
+        <span class="dash-nav-icon">🗓️</span> My Bookings
+      </button>
+      <button class="dash-nav-item" onclick="showTab('wishlist',this)">
+        <span class="dash-nav-icon">♥</span> Wishlist
+      </button>
+      <button class="dash-nav-item" onclick="showTab('reviews',this)">
+        <span class="dash-nav-icon">⭐</span> My Reviews
+      </button>
+      <div class="dash-nav-section">Profile</div>
+      <button class="dash-nav-item" onclick="showTab('profile',this)">
+        <span class="dash-nav-icon">👤</span> Edit Profile
+      </button>
+      <button class="dash-nav-item" onclick="showTab('activity',this)">
+        <span class="dash-nav-icon">📋</span> Activity Log
+      </button>
+      <div class="dash-nav-section">Support</div>
+      <a class="dash-nav-item" href="#">
+        <span class="dash-nav-icon">❓</span> Help &amp; FAQ
+      </a>
+      <a class="dash-nav-item" href="#">
+        <span class="dash-nav-icon">⚠️</span> Report Complaint
+      </a>
+    </aside>
+
+    <!-- MAIN -->
+    <main class="dash-main" id="main-content">
+
+      <!-- BOOKINGS TAB -->
+      <div id="tab-bookings">
+        <div class="dash-header">
+          <h1>My Bookings</h1>
+          <p>All your government-verified tourism bookings in one place</p>
+        </div>
+
+        <!-- SUMMARY STATS -->
+        <div class="grid-4 mb-6">
+          <div class="stat-card"><div class="stat-label">Total Bookings</div><div class="stat-value">4</div><div class="stat-delta up">↑ 1 this month</div></div>
+          <div class="stat-card stat-card--accent"><div class="stat-label">Upcoming</div><div class="stat-value">1</div><div class="stat-delta">Next: 15 Aug 2026</div></div>
+          <div class="stat-card stat-card--blue"><div class="stat-label">Completed</div><div class="stat-value">2</div></div>
+          <div class="stat-card stat-card--red"><div class="stat-label">Cancelled</div><div class="stat-value">1</div></div>
+        </div>
+
+        <!-- FILTER TABS -->
+        <div class="tabs">
+          <button class="tab-btn active" onclick="filterBookings('all',this)">All (4)</button>
+          <button class="tab-btn" onclick="filterBookings('upcoming',this)">Upcoming (1)</button>
+          <button class="tab-btn" onclick="filterBookings('completed',this)">Completed (2)</button>
+          <button class="tab-btn" onclick="filterBookings('cancelled',this)">Cancelled (1)</button>
+        </div>
+
+        <!-- BOOKING ITEMS -->
+        <div class="booking-item">
+          <img src="assets/hero-kaziranga.png" alt="Kaziranga Safari Lodge">
+          <div class="booking-item__body">
+            <div class="booking-item__title">Kaziranga Safari Lodge</div>
+            <div class="booking-item__meta">
+              <span>📍 Kohora, Kaziranga</span>
+              <span>🗓️ 15–18 Aug 2026 (3 nights)</span>
+              <span>👥 2 Guests</span>
+            </div>
+            <div style="display:flex;align-items:center;gap:var(--s-4)">
+              <span class="status-badge status-confirmed">✓ Confirmed</span>
+              <span style="font-size:13px;color:var(--clr-text-muted)">Booking ID: ASM-KZR-2026-84921</span>
+            </div>
+          </div>
+          <div class="booking-item__actions">
+            <div style="text-align:right"><div style="font-size:18px;font-weight:800;color:var(--clr-primary)">₹14,817</div><div style="font-size:12px;color:var(--clr-text-muted)">Paid via UPI</div></div>
+            <button class="btn btn-primary btn-sm">View Voucher</button>
+            <button class="btn btn-outline btn-sm" style="color:var(--clr-red);border-color:var(--clr-red)">Cancel Booking</button>
+          </div>
+        </div>
+
+        <div class="booking-item">
+          <img src="assets/homestay-majuli.png" alt="Majuli Homestay">
+          <div class="booking-item__body">
+            <div class="booking-item__title">Majuli Brahmaputra Homestay</div>
+            <div class="booking-item__meta">
+              <span>📍 Garamur, Majuli Island</span>
+              <span>🗓️ 10–13 May 2026 (3 nights)</span>
+              <span>👥 2 Guests</span>
+            </div>
+            <div style="display:flex;align-items:center;gap:var(--s-4)">
+              <span class="status-badge status-confirmed">✓ Completed</span>
+              <span style="font-size:13px;color:var(--clr-text-muted)">Booking ID: ASM-MJL-2026-61204</span>
+            </div>
+          </div>
+          <div class="booking-item__actions">
+            <div style="text-align:right"><div style="font-size:18px;font-weight:800;color:var(--clr-primary)">₹9,240</div></div>
+            <button class="btn btn-primary btn-sm">View Voucher</button>
+            <button class="btn btn-outline btn-sm">Write Review</button>
+          </div>
+        </div>
+
+        <div class="booking-item" style="opacity:.65">
+          <img src="assets/resort-sivasagar.png" alt="Sivasagar Heritage">
+          <div class="booking-item__body">
+            <div class="booking-item__title">Sivasagar Heritage Retreat</div>
+            <div class="booking-item__meta">
+              <span>📍 Sivasagar, Assam</span>
+              <span>🗓️ 20–22 Mar 2026 (2 nights)</span>
+            </div>
+            <div><span class="status-badge status-cancelled">✗ Cancelled</span></div>
+          </div>
+          <div class="booking-item__actions">
+            <div style="text-align:right;text-decoration:line-through;color:var(--clr-text-muted)">₹11,000</div>
+            <div style="font-size:12px;color:#16A34A;font-weight:600">Full refund processed</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- WISHLIST TAB (hidden by default) -->
+      <div id="tab-wishlist" style="display:none">
+        <div class="dash-header"><h1>My Wishlist</h1><p>Properties you've saved for later</p></div>
+        <div class="wishlist-grid">
+          <article class="prop-card">
+            <div class="prop-card__img-wrap"><img class="prop-card__img" src="assets/resort-sivasagar.png" alt="Sivasagar Heritage"><div class="prop-card__badges"><span class="badge badge-verified">✓ Verified</span></div><button class="wishlist-btn active" aria-label="Remove from wishlist">♥</button></div>
+            <div class="prop-card__body"><div class="prop-card__location">📍 Sivasagar, Assam</div><div class="prop-card__name">Sivasagar Heritage Retreat</div><div class="stars"><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star empty">★</span></div></div>
+            <div class="prop-card__footer"><div><span class="card__price">₹5,500</span><small class="text-muted">/night</small></div><a href="property.html" class="btn btn-primary btn-sm">Book Now</a></div>
+          </article>
+          <article class="prop-card">
+            <div class="prop-card__img-wrap"><img class="prop-card__img" src="assets/homestay-majuli.png" alt="Majuli Homestay"><button class="wishlist-btn active" aria-label="Remove from wishlist">♥</button></div>
+            <div class="prop-card__body"><div class="prop-card__location">📍 Majuli Island</div><div class="prop-card__name">Majuli Brahmaputra Homestay</div><div class="stars"><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span></div></div>
+            <div class="prop-card__footer"><div><span class="card__price">₹2,800</span><small class="text-muted">/night</small></div><a href="property.html" class="btn btn-primary btn-sm">Book Now</a></div>
+          </article>
+        </div>
+      </div>
+
+      <!-- PROFILE TAB -->
+      <div id="tab-profile" style="display:none">
+        <div class="dash-header"><h1>Edit Profile</h1><p>Manage your personal information</p></div>
+        <div class="booking-section" style="background:white;border:1px solid var(--clr-border);border-radius:var(--r-xl);padding:var(--s-6)">
+          <div class="avatar-circle">R</div>
+          <div class="profile-form">
+            <div class="form-group"><label class="form-label">First Name</label><input class="form-control" value="Rahul"></div>
+            <div class="form-group"><label class="form-label">Last Name</label><input class="form-control" value="Sharma"></div>
+            <div class="form-group"><label class="form-label">Email</label><input class="form-control" type="email" value="rahul@example.com"></div>
+            <div class="form-group"><label class="form-label">Mobile</label><input class="form-control" value="+91 98765 43210"></div>
+            <div class="form-group"><label class="form-label">Aadhaar (last 4 digits)</label><input class="form-control" value="XXXX" readonly></div>
+            <div class="form-group"><label class="form-label">State</label><select class="form-control"><option>Assam</option><option>Delhi</option><option>Maharashtra</option></select></div>
+          </div>
+          <button class="btn btn-primary mt-6">Save Changes</button>
+        </div>
+      </div>
+
+      <!-- ACTIVITY TAB -->
+      <div id="tab-activity" style="display:none">
+        <div class="dash-header"><h1>Activity Log</h1></div>
+        <div style="background:white;border:1px solid var(--clr-border);border-radius:var(--r-xl);padding:var(--s-6)">
+          <div class="activity-feed">
+            <div class="activity-item"><div class="activity-icon">✅</div><div><div class="activity-text">Booking <strong>ASM-KZR-2026-84921</strong> confirmed — Kaziranga Safari Lodge</div><div class="activity-time">Today, 00:17</div></div></div>
+            <div class="activity-item"><div class="activity-icon">💳</div><div><div class="activity-text">Payment of ₹14,817 successful via UPI — ref: UPI20260731001</div><div class="activity-time">Today, 00:17</div></div></div>
+            <div class="activity-item"><div class="activity-icon">⭐</div><div><div class="activity-text">Review submitted for Majuli Brahmaputra Homestay (4.8★)</div><div class="activity-time">14 May 2026</div></div></div>
+            <div class="activity-item"><div class="activity-icon">↩️</div><div><div class="activity-text">Booking <strong>ASM-SIV-2026-30124</strong> cancelled — Full refund processed</div><div class="activity-time">18 Mar 2026</div></div></div>
+            <div class="activity-item"><div class="activity-icon">👤</div><div><div class="activity-text">Account created via Aadhaar-linked DigiLocker</div><div class="activity-time">01 Mar 2026</div></div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- REVIEWS TAB -->
+      <div id="tab-reviews" style="display:none">
+        <div class="dash-header"><h1>My Reviews</h1></div>
+        <div style="background:white;border:1px solid var(--clr-border);border-radius:var(--r-xl);padding:var(--s-6)">
+          <div class="review-card">
+            <div class="review-header">
+              <div class="reviewer"><div class="reviewer-avatar">R</div><div><div class="reviewer-name">Your review · Majuli Brahmaputra Homestay</div><div class="reviewer-date">Posted: 14 May 2026</div></div></div>
+              <div class="stars"><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span></div>
+            </div>
+            <p class="review-text">An unforgettable experience on Majuli Island. The host family was incredibly warm, and the food was the best I have ever had. Booking on the government portal was seamless. Highly recommend!</p>
+          </div>
+        </div>
+      </div>
+
+    </main>
+  </div>
+
+  <footer class="gov-footer">
+    <div class="gov-footer__bottom"><div class="gov-footer__bottom-inner">
+      <span>&copy; 2026 ATDC | Government of Assam.</span>
+      <div style="display:flex;gap:24px"><a href="#">Privacy</a><a href="#">Accessibility</a></div>
+    </div></div>
+  </footer>
+
+  <script>
+    function setFont(s){document.body.style.fontSize={small:'13px',normal:'15px',large:'18px'}[s];}
+    function showTab(name, btn) {
+      ['bookings','wishlist','profile','activity','reviews'].forEach(t => {
+        document.getElementById('tab-'+t).style.display = t===name ? 'block' : 'none';
+      });
+      document.querySelectorAll('.dash-nav-item').forEach(b => b.classList.remove('active'));
+      if(btn) btn.classList.add('active');
+    }
+    function filterBookings(type, btn){document.querySelectorAll('.tabs .tab-btn').forEach(b=>b.classList.remove('active'));btn.classList.add('active');}
+    document.querySelectorAll('.wishlist-btn').forEach(b=>b.addEventListener('click',e=>{e.stopPropagation();b.classList.toggle('active');b.textContent=b.classList.contains('active')?'♥':'♡';}));
+  </script>
+</body>
+</html>

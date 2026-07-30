@@ -1,0 +1,614 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Book verified government-registered hotels, resorts, and homestays in Assam. Official tourism portal of the Government of Assam, Department of Tourism.">
+  <title>Awesome Assam | Official Tourism Portal — Government of Assam</title>
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    /* ── HOMEPAGE SPECIFIC ── */
+    .hero {
+      position: relative; height: 92vh; min-height: 600px;
+      background-image: url('assets/hero-kaziranga.png');
+      background-size: cover; background-position: center 40%;
+      display: flex; align-items: center;
+    }
+    .hero__overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(105deg, rgba(10,30,20,.82) 0%, rgba(10,30,20,.40) 55%, transparent 100%);
+    }
+    .hero__content {
+      position: relative; z-index: 2; max-width: 1280px;
+      margin: 0 auto; padding: 0 var(--s-6); width: 100%;
+    }
+    .hero__eyebrow {
+      display: inline-flex; align-items: center; gap: var(--s-2);
+      background: rgba(255,255,255,.12); backdrop-filter: blur(8px);
+      border: 1px solid rgba(255,255,255,.2); border-radius: var(--r-full);
+      color: #C8F0D4; font-size: 12px; font-weight: 600; letter-spacing: .06em;
+      text-transform: uppercase; padding: 6px 14px; margin-bottom: var(--s-5);
+    }
+    .hero__title {
+      font-size: clamp(2.4rem, 5vw, 3.8rem); font-weight: 900;
+      color: white; line-height: 1.1; max-width: 660px;
+      text-shadow: 0 2px 20px rgba(0,0,0,.3);
+    }
+    .hero__title span { color: #E8C97A; }
+    .hero__sub {
+      color: rgba(255,255,255,.85); font-size: 18px; max-width: 520px;
+      margin: var(--s-5) 0 var(--s-8); line-height: 1.6;
+    }
+    .hero__stats {
+      display: flex; gap: var(--s-8); margin-top: var(--s-8);
+    }
+    .hero__stat { color: white; }
+    .hero__stat strong { display: block; font-size: 22px; font-weight: 800; color: #E8C97A; }
+    .hero__stat small { font-size: 12px; color: rgba(255,255,255,.65); }
+    .hero__search { margin-top: var(--s-8); }
+
+    /* Destinations carousel */
+    .destinations-grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: var(--s-5);
+    }
+    .dest-card {
+      border-radius: var(--r-xl); overflow: hidden; position: relative; cursor: pointer;
+      aspect-ratio: 3/4; transition: var(--t-normal); box-shadow: var(--shadow-md);
+    }
+    .dest-card:hover { transform: translateY(-6px); box-shadow: var(--shadow-xl); }
+    .dest-card img { width: 100%; height: 100%; object-fit: cover; transition: transform var(--t-slow); }
+    .dest-card:hover img { transform: scale(1.06); }
+    .dest-card__overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(to top, rgba(0,0,0,.75) 0%, transparent 55%);
+    }
+    .dest-card__body { position: absolute; bottom: 0; left: 0; right: 0; padding: var(--s-5); color: white; }
+    .dest-card__tag { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: .08em;
+      color: #E8C97A; margin-bottom: var(--s-2); }
+    .dest-card__name { font-size: 20px; font-weight: 800; margin-bottom: var(--s-2); }
+    .dest-card__count { font-size: 12px; color: rgba(255,255,255,.75); }
+
+    /* Property card row */
+    .prop-row { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: var(--s-6); }
+    .prop-card { border-radius: var(--r-xl); overflow: hidden; background: white;
+      border: 1px solid var(--clr-border); transition: var(--t-normal); box-shadow: var(--shadow-sm); }
+    .prop-card:hover { box-shadow: var(--shadow-lg); transform: translateY(-4px); }
+    .prop-card__img-wrap { position: relative; aspect-ratio: 16/10; overflow: hidden; }
+    .prop-card__img { width: 100%; height: 100%; object-fit: cover; transition: transform var(--t-slow); }
+    .prop-card:hover .prop-card__img { transform: scale(1.04); }
+    .prop-card__badges { position: absolute; top: 12px; left: 12px; display: flex; flex-direction: column; gap: 6px; }
+    .prop-card__body { padding: var(--s-5); }
+    .prop-card__location { font-size: 12px; color: var(--clr-text-muted); display: flex; align-items: center; gap: 4px; margin-bottom: var(--s-2); }
+    .prop-card__name { font-size: 17px; font-weight: 700; margin-bottom: var(--s-3); color: var(--clr-text-main); }
+    .prop-card__amenities { display: flex; flex-wrap: wrap; gap: var(--s-2); margin-bottom: var(--s-4); }
+    .amenity-tag { font-size: 11px; color: var(--clr-text-muted); background: var(--clr-bg-light);
+      padding: 3px 8px; border-radius: var(--r-full); }
+    .prop-card__footer { display: flex; justify-content: space-between; align-items: center;
+      padding: var(--s-4) var(--s-5); border-top: 1px solid var(--clr-border); background: var(--clr-off-white); }
+
+    /* Why Choose section */
+    .why-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--s-6); }
+    .why-card { background: white; border-radius: var(--r-xl); padding: var(--s-8);
+      border: 1px solid var(--clr-border); text-align: center; transition: var(--t-normal); }
+    .why-card:hover { border-color: var(--clr-primary); box-shadow: var(--shadow-md); }
+    .why-icon { font-size: 36px; margin-bottom: var(--s-4); }
+    .why-card h3 { font-size: 17px; font-weight: 700; margin-bottom: var(--s-3); }
+    .why-card p { font-size: 14px; color: var(--clr-text-muted); line-height: 1.7; }
+
+    /* Packages */
+    .pkg-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: var(--s-6); }
+    .pkg-card { border-radius: var(--r-xl); overflow: hidden; background: white;
+      border: 1px solid var(--clr-border); transition: var(--t-normal); box-shadow: var(--shadow-sm); display: flex; flex-direction: column; }
+    .pkg-card:hover { box-shadow: var(--shadow-lg); transform: translateY(-4px); }
+    .pkg-card__img { aspect-ratio: 2/1; object-fit: cover; width: 100%; }
+    .pkg-card__body { padding: var(--s-5); flex: 1; }
+    .pkg-card__duration { font-size: 11px; font-weight: 700; color: var(--clr-accent);
+      text-transform: uppercase; letter-spacing: .06em; margin-bottom: var(--s-2); }
+    .pkg-card__name { font-size: 18px; font-weight: 700; margin-bottom: var(--s-3); }
+    .pkg-card__stops { display: flex; flex-wrap: wrap; gap: var(--s-2); margin-bottom: var(--s-4); }
+    .pkg-stop { font-size: 12px; color: var(--clr-text-muted); display: flex; align-items: center; gap: 4px; }
+    .pkg-card__footer { display: flex; justify-content: space-between; align-items: center;
+      padding: var(--s-4) var(--s-5); border-top: 1px solid var(--clr-border); }
+
+    /* CTA Banner */
+    .cta-banner {
+      background: linear-gradient(120deg, var(--clr-primary-dark) 0%, var(--clr-primary) 100%);
+      border-radius: var(--r-xl); padding: var(--s-12) var(--s-10);
+      display: flex; justify-content: space-between; align-items: center;
+      gap: var(--s-6); color: white;
+    }
+    .cta-banner h2 { font-size: 26px; font-weight: 800; }
+    .cta-banner p { color: rgba(255,255,255,.75); margin-top: var(--s-2); }
+    .cta-banner__actions { display: flex; gap: var(--s-4); flex-shrink: 0; }
+  </style>
+</head>
+<body>
+
+  <!-- ePrastuti GOV HEADER (Mandatory per GIGW) -->
+  <div class="gov-bar" role="banner">
+    <div class="gov-bar__inner">
+      <div class="gov-bar__logo">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/5/55/Emblem_of_India.svg"
+             alt="Government of India Emblem" class="gov-bar__emblem">
+        <span>Government of Assam</span>
+        <span class="gov-bar__sep">|</span>
+        <span class="gov-bar__dept" title="Department of Tourism &amp; Assam Tourism Development Corporation">Dept. of Tourism &amp; ATDC</span>
+      </div>
+      <div class="gov-bar__controls">
+        <a href="#main-content" class="gov-bar__skip"><a href="#main-content" class="sr-only">Skip to main content</a></a>
+        <div class="gov-bar__a11y" role="group" aria-label="Font Size Controls">
+          <button class="a11y-btn" id="font-sm" aria-label="Small font size" onclick="setFont('small')">A-</button>
+          <button class="a11y-btn" id="font-md" aria-label="Default font size" onclick="setFont('normal')">A</button>
+          <button class="a11y-btn" id="font-lg" aria-label="Large font size" onclick="setFont('large')">A+</button>
+        </div>
+        <div class="gov-bar__lang">
+          <label for="lang-select" class="sr-only">Select Language</label>
+          <select id="lang-select" onchange="changeLanguage(this.value)" aria-label="Select Language">
+            <option value="en">English</option>
+            <option value="as">অসমীয়া</option>
+            <option value="bn">বাংলা</option>
+            <option value="hi">हिन्दी</option>
+          </select>
+        </div>
+        <div class="gov-bar__persona">
+          <label for="persona-select" class="sr-only">I am accessing as</label>
+          <select id="persona-select" aria-label="Accessing portal as">
+            <option value="tourist">Tourist</option>
+            <option value="owner">Property Owner</option>
+            <option value="official">Govt. Official</option>
+          </select>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MAIN NAVIGATION -->
+  <nav class="main-nav" role="navigation" aria-label="Main navigation">
+    <div class="main-nav__inner">
+      <a href="index.html" class="main-nav__logo" aria-label="Awesome Assam Home">
+        <div class="logo-text-wrapper">
+          <div class="logo-title">Awesome<span> Assam</span></div>
+          <div class="logo-sub">Official Tourism Portal · Gov. of Assam</div>
+        </div>
+      </a>
+      <ul class="main-nav__links">
+        <li><a href="index.html" class="active" aria-current="page">Home</a></li>
+        <li><a href="search.html">Destinations</a></li>
+        <li><a href="search.html">Stay</a></li>
+        <li><a href="index.html#packages">Packages</a></li>
+        <li><a href="index.html#experiences">Experiences</a></li>
+      </ul>
+      <div class="main-nav__actions">
+        <a href="dashboard.html" class="btn btn-ghost btn-sm">My Bookings</a>
+        <a href="dashboard.html" class="btn btn-primary btn-sm">Sign In</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- HERO SECTION -->
+  <main id="main-content">
+    <section class="hero" aria-label="Hero section">
+      <div class="hero__overlay" aria-hidden="true"></div>
+      <div class="hero__content">
+        <div class="hero__eyebrow">
+          <span>🏛️</span> Official Government Portal · Verified Properties Only
+        </div>
+        <h1 class="hero__title">
+          Discover the<br><span>Land of the Red River</span><br>& Blue Hills
+        </h1>
+        <p class="hero__sub">Book government-registered hotels, resorts, homestays and tourism establishments. Instant confirmation. Secure payments.</p>
+
+        <!-- SEARCH WIDGET (ePrastuti compliant, accessible) -->
+        <div class="hero__search">
+          <div class="search-widget">
+            <div class="search-widget__tabs" role="tablist">
+              <button class="sw-tab active" role="tab" aria-selected="true">🏨 Stay</button>
+              <button class="sw-tab" role="tab" aria-selected="false">🗺️ Packages</button>
+              <button class="sw-tab" role="tab" aria-selected="false">🌿 Experiences</button>
+            </div>
+            <form class="search-widget__fields" action="search.html" method="GET">
+              <div class="sw-field">
+                <label for="destination">Destination</label>
+                <input type="text" id="destination" name="q" placeholder="Kaziranga, Majuli, Sivasagar…" autocomplete="off">
+              </div>
+              <div class="sw-field">
+                <label for="checkin">Check-in</label>
+                <input type="date" id="checkin" name="checkin">
+              </div>
+              <div class="sw-field">
+                <label for="checkout">Check-out</label>
+                <input type="date" id="checkout" name="checkout">
+              </div>
+              <div class="sw-field">
+                <label for="guests">Guests</label>
+                <select id="guests" name="guests">
+                  <option>1 Guest</option>
+                  <option selected>2 Guests</option>
+                  <option>4 Guests</option>
+                  <option>6+ Guests</option>
+                </select>
+              </div>
+              <a href="search.html" class="btn btn-primary btn-lg" style="margin-top:0">
+                🔍 Search
+              </a>
+            </form>
+          </div>
+        </div>
+
+        <div class="hero__stats">
+          <div class="hero__stat"><strong>6 Crore+</strong><small>Tourists (2016-2026)</small></div>
+          <div class="hero__stat"><strong>2.4 Lakh+</strong><small>Foreign Visitors</small></div>
+          <div class="hero__stat"><strong>800+</strong><small>Verified Properties</small></div>
+        </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- DESTINATIONS -->
+    <section class="section-pad" id="destinations">
+      <div class="container">
+        <div class="flex-between mb-6">
+          <div class="section-header" style="margin-bottom:0">
+            <div class="section-tag">Explore Assam</div>
+            <h2 class="section-title">Top Destinations</h2>
+          </div>
+          <a href="search.html" class="btn btn-outline btn-sm">View All →</a>
+        </div>
+        <div class="destinations-grid">
+          <div class="dest-card" onclick="location.href='search.html'">
+            <img src="assets/hero-kaziranga.png" alt="Kaziranga National Park" loading="lazy">
+            <div class="dest-card__overlay" aria-hidden="true"></div>
+            <div class="dest-card__body">
+              <div class="dest-card__tag">Wildlife &amp; Nature</div>
+              <div class="dest-card__name">Kaziranga</div>
+              <div class="dest-card__count">28 properties available</div>
+            </div>
+          </div>
+          <div class="dest-card" onclick="location.href='search.html'">
+            <img src="assets/homestay-majuli.png" alt="Majuli Island Homestays" loading="lazy">
+            <div class="dest-card__overlay" aria-hidden="true"></div>
+            <div class="dest-card__body">
+              <div class="dest-card__tag">River Island · Culture</div>
+              <div class="dest-card__name">Majuli Island</div>
+              <div class="dest-card__count">14 homestays available</div>
+            </div>
+          </div>
+          <div class="dest-card" onclick="location.href='search.html'">
+            <img src="assets/resort-sivasagar.png" alt="Sivasagar Heritage" loading="lazy">
+            <div class="dest-card__overlay" aria-hidden="true"></div>
+            <div class="dest-card__body">
+              <div class="dest-card__tag">Heritage · Ahom Era</div>
+              <div class="dest-card__name">Sivasagar</div>
+              <div class="dest-card__count">11 properties available</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FEATURED PROPERTIES -->
+    <section class="section-pad-sm" style="background:var(--clr-bg-light)">
+      <div class="container">
+        <div class="flex-between mb-6">
+          <div class="section-header" style="margin-bottom:0">
+            <div class="section-tag">Government Verified</div>
+            <h2 class="section-title">Featured Stays</h2>
+          </div>
+          <a href="search.html" class="btn btn-outline btn-sm">Browse All →</a>
+        </div>
+        <div class="prop-row">
+          <!-- PROPERTY 1 -->
+          <article class="prop-card">
+            <div class="prop-card__img-wrap">
+              <img class="prop-card__img" src="assets/homestay-majuli.png" alt="Majuli Brahmaputra Homestay" loading="lazy">
+              <div class="prop-card__badges">
+                <span class="badge badge-verified">✓ Govt Verified</span>
+                <span class="badge badge-hot">Trending</span>
+              </div>
+              <button class="wishlist-btn" aria-label="Add to wishlist">♡</button>
+            </div>
+            <div class="prop-card__body">
+              <div class="prop-card__location">📍 Majuli Island, Jorhat District</div>
+              <div class="prop-card__name">Majuli Brahmaputra Homestay</div>
+              <div class="stars" aria-label="Rating: 4.8 out of 5">
+                <span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span>
+                <small class="text-muted" style="margin-left:4px">4.8 (62 reviews)</small>
+              </div>
+              <div class="prop-card__amenities mt-4">
+                <span class="amenity-tag">🌿 Eco-Stay</span>
+                <span class="amenity-tag">🍳 Meals Included</span>
+                <span class="amenity-tag">🛶 River View</span>
+                <span class="amenity-tag">📶 Wi-Fi</span>
+              </div>
+            </div>
+            <div class="prop-card__footer">
+              <div><span class="card__price">₹2,800</span><small class="text-muted">/night</small></div>
+              <a href="property.html" class="btn btn-primary btn-sm">View &amp; Book</a>
+            </div>
+          </article>
+          <!-- PROPERTY 2 -->
+          <article class="prop-card">
+            <div class="prop-card__img-wrap">
+              <img class="prop-card__img" src="assets/resort-sivasagar.png" alt="Sivasagar Heritage Retreat" loading="lazy">
+              <div class="prop-card__badges">
+                <span class="badge badge-verified">✓ Govt Verified</span>
+                <span class="badge badge-govt">ATDC Property</span>
+              </div>
+              <button class="wishlist-btn" aria-label="Add to wishlist">♡</button>
+            </div>
+            <div class="prop-card__body">
+              <div class="prop-card__location">📍 Sivasagar, Assam</div>
+              <div class="prop-card__name">Sivasagar Heritage Retreat</div>
+              <div class="stars" aria-label="Rating: 4.6 out of 5">
+                <span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star empty">★</span>
+                <small class="text-muted" style="margin-left:4px">4.6 (43 reviews)</small>
+              </div>
+              <div class="prop-card__amenities mt-4">
+                <span class="amenity-tag">🏛️ Heritage Property</span>
+                <span class="amenity-tag">🏊 Pool</span>
+                <span class="amenity-tag">🍽️ Restaurant</span>
+                <span class="amenity-tag">♿ Accessible</span>
+              </div>
+            </div>
+            <div class="prop-card__footer">
+              <div><span class="card__price">₹5,500</span><small class="text-muted">/night</small></div>
+              <a href="property.html" class="btn btn-primary btn-sm">View &amp; Book</a>
+            </div>
+          </article>
+          <!-- PROPERTY 3 -->
+          <article class="prop-card">
+            <div class="prop-card__img-wrap">
+              <img class="prop-card__img" src="assets/hero-kaziranga.png" alt="Kaziranga Safari Lodge" loading="lazy">
+              <div class="prop-card__badges">
+                <span class="badge badge-verified">✓ Govt Verified</span>
+                <span class="badge badge-new">New</span>
+              </div>
+              <button class="wishlist-btn" aria-label="Add to wishlist">♡</button>
+            </div>
+            <div class="prop-card__body">
+              <div class="prop-card__location">📍 Kohora, Kaziranga</div>
+              <div class="prop-card__name">Kaziranga Safari Lodge</div>
+              <div class="stars" aria-label="Rating: 4.9 out of 5">
+                <span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span>
+                <small class="text-muted" style="margin-left:4px">4.9 (89 reviews)</small>
+              </div>
+              <div class="prop-card__amenities mt-4">
+                <span class="amenity-tag">🦏 Safari Access</span>
+                <span class="amenity-tag">🌅 Forest View</span>
+                <span class="amenity-tag">🍳 Meals Included</span>
+                <span class="amenity-tag">📶 Wi-Fi</span>
+              </div>
+            </div>
+            <div class="prop-card__footer">
+              <div><span class="card__price">₹4,200</span><small class="text-muted">/night</small></div>
+              <a href="property.html" class="btn btn-primary btn-sm">View &amp; Book</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- TOUR PACKAGES -->
+    <section class="section-pad" id="packages">
+      <div class="container">
+        <div class="text-center section-header">
+          <div class="section-tag">Curated by ATDC</div>
+          <h2 class="section-title">Official Tour Packages</h2>
+          <p class="section-sub">Government-organized itineraries covering Assam's finest landmarks</p>
+        </div>
+        <div class="pkg-grid">
+          <div class="pkg-card">
+            <img class="pkg-card__img" src="assets/hero-kaziranga.png" alt="Glorious Heritage package">
+            <div class="pkg-card__body">
+              <div class="pkg-card__duration">7 Days · 7 Nights &nbsp;·&nbsp; Code: 009</div>
+              <div class="pkg-card__name">Glorious Historic Past &amp; Heritage</div>
+              <div class="pkg-card__stops">
+                <span class="pkg-stop">📍 Dibrugarh</span><span class="pkg-stop">→</span>
+                <span class="pkg-stop">📍 Sivasagar</span><span class="pkg-stop">→</span>
+                <span class="pkg-stop">📍 Majuli</span><span class="pkg-stop">→</span>
+                <span class="pkg-stop">📍 Kaziranga</span><span class="pkg-stop">→</span>
+                <span class="pkg-stop">📍 Guwahati</span>
+              </div>
+              <div class="chip-group">
+                <span class="chip active">Family</span>
+                <span class="chip">Jungle Safari</span>
+                <span class="chip">Heritage</span>
+              </div>
+            </div>
+            <div class="pkg-card__footer">
+              <div><span class="card__price">₹24,500</span><small class="text-muted">/person</small></div>
+              <a href="booking.html" class="btn btn-accent btn-sm">Book Package</a>
+            </div>
+          </div>
+          <div class="pkg-card">
+            <img class="pkg-card__img" src="assets/homestay-majuli.png" alt="Brahmaputra River package">
+            <div class="pkg-card__body">
+              <div class="pkg-card__duration">5 Days · 4 Nights &nbsp;·&nbsp; Code: 015</div>
+              <div class="pkg-card__name">Brahmaputra River &amp; Island Culture</div>
+              <div class="pkg-card__stops">
+                <span class="pkg-stop">📍 Guwahati</span><span class="pkg-stop">→</span>
+                <span class="pkg-stop">📍 Jorhat</span><span class="pkg-stop">→</span>
+                <span class="pkg-stop">📍 Majuli</span><span class="pkg-stop">→</span>
+                <span class="pkg-stop">📍 Cruise</span>
+              </div>
+              <div class="chip-group">
+                <span class="chip active">Culture</span>
+                <span class="chip">River Cruise</span>
+                <span class="chip">Eco-Tourism</span>
+              </div>
+            </div>
+            <div class="pkg-card__footer">
+              <div><span class="card__price">₹16,800</span><small class="text-muted">/person</small></div>
+              <a href="booking.html" class="btn btn-accent btn-sm">Book Package</a>
+            </div>
+          </div>
+          <div class="pkg-card">
+            <img class="pkg-card__img" src="assets/resort-sivasagar.png" alt="Wildlife Kaziranga package">
+            <div class="pkg-card__body">
+              <div class="pkg-card__duration">3 Days · 2 Nights &nbsp;·&nbsp; Code: 022</div>
+              <div class="pkg-card__name">Kaziranga Wildlife Experience</div>
+              <div class="pkg-card__stops">
+                <span class="pkg-stop">📍 Guwahati</span><span class="pkg-stop">→</span>
+                <span class="pkg-stop">📍 Kaziranga</span><span class="pkg-stop">→</span>
+                <span class="pkg-stop">📍 Return</span>
+              </div>
+              <div class="chip-group">
+                <span class="chip active">Wildlife</span>
+                <span class="chip">Safari</span>
+                <span class="chip">Photography</span>
+              </div>
+            </div>
+            <div class="pkg-card__footer">
+              <div><span class="card__price">₹9,500</span><small class="text-muted">/person</small></div>
+              <a href="booking.html" class="btn btn-accent btn-sm">Book Package</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- WHY CHOOSE -->
+    <section class="section-pad-sm" style="background:var(--clr-bg-light)" id="experiences">
+      <div class="container">
+        <div class="text-center section-header">
+          <div class="section-tag">Why Book Here</div>
+          <h2 class="section-title">The Official Advantage</h2>
+        </div>
+        <div class="why-grid">
+          <div class="why-card">
+            <div class="why-icon">🏛️</div>
+            <h3>Government Verified</h3>
+            <p>Every property is inspected, licensed, and registered with the Department of Tourism, Government of Assam.</p>
+          </div>
+          <div class="why-card">
+            <div class="why-icon">🔒</div>
+            <h3>Secure Payments</h3>
+            <p>100% secure transactions via UPI, Net Banking, and Cards through NIC ePay gateway. Full refund policy.</p>
+          </div>
+          <div class="why-card">
+            <div class="why-icon">⚡</div>
+            <h3>Instant Confirmation</h3>
+            <p>No phone calls, no waiting. Get a confirmed digital voucher directly in your email within seconds.</p>
+          </div>
+          <div class="why-card">
+            <div class="why-icon">🌐</div>
+            <h3>Multilingual</h3>
+            <p>Full support for English, Assamese, Bengali, and Hindi for an inclusive citizen experience.</p>
+          </div>
+          <div class="why-card">
+            <div class="why-icon">♿</div>
+            <h3>Accessible</h3>
+            <p>WCAG 2.2 AA compliant. Designed for all — screen readers, keyboard navigation, and high-contrast mode supported.</p>
+          </div>
+          <div class="why-card">
+            <div class="why-icon">📊</div>
+            <h3>Supports Local Economy</h3>
+            <p>100% of revenue goes directly to registered Assamese property owners, boosting local livelihoods.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA BANNER -->
+    <section class="section-pad">
+      <div class="container">
+        <div class="cta-banner">
+          <div>
+            <h2>Are you a Property Owner?</h2>
+            <p>Register your hotel, resort, or homestay on the official Assam Tourism portal and reach millions of tourists.</p>
+          </div>
+          <div class="cta-banner__actions">
+            <a href="owner-dashboard.html" class="btn btn-accent btn-lg">Register Property</a>
+            <a href="admin.html" class="btn btn-outline btn-lg" style="color:white; border-color:rgba(255,255,255,.4)">Govt. Login</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ePrastuti FOOTER (Mandatory) -->
+  <footer class="gov-footer" role="contentinfo">
+    <div class="gov-footer__main">
+      <div class="gov-footer__brand">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/5/55/Emblem_of_India.svg"
+             alt="Government of India Emblem" class="gov-footer__emblem">
+        <div class="gov-footer__brand-text">
+          <h3>Assam Tourism Development Corporation Ltd.</h3>
+          <p>Government of Assam, Department of Tourism<br>
+          An official G2C tourism portal under the ePrastuti framework.<br>
+          GIGW &amp; WCAG 2.2 Compliant.</p>
+        </div>
+      </div>
+      <div>
+        <h4>Tourist Services</h4>
+        <ul>
+          <li><a href="search.html">Search Stays</a></li>
+          <li><a href="search.html">Tour Packages</a></li>
+          <li><a href="#">Experiences</a></li>
+          <li><a href="dashboard.html">My Bookings</a></li>
+          <li><a href="#">Complaints &amp; Grievance</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>About ATDC</h4>
+        <ul>
+          <li><a href="#">Who We Are</a></li>
+          <li><a href="#">Vision &amp; Mission</a></li>
+          <li><a href="#">Acts &amp; Regulations</a></li>
+          <li><a href="#">Tenders</a></li>
+          <li><a href="#">Notifications</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Support</h4>
+        <ul>
+          <li><a href="#">Contact Us</a></li>
+          <li><a href="#">FAQ</a></li>
+          <li><a href="#">Feedback</a></li>
+          <li><a href="owner-dashboard.html">Property Registration</a></li>
+          <li><a href="#">Sitemap</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="gov-footer__bottom">
+      <div class="gov-footer__bottom-inner">
+        <span>&copy; 2026 Assam Tourism Development Corporation Ltd. | Government of Assam. All Rights Reserved.</span>
+        <div style="display:flex;gap:24px">
+          <a href="#">Privacy Policy</a>
+          <a href="#">Copyright</a>
+          <a href="#">Hyperlinking Policy</a>
+          <a href="#">Accessibility Statement</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Font Size Accessibility Control (ePrastuti requirement)
+    function setFont(size) {
+      const map = { small: '13px', normal: '15px', large: '18px' };
+      document.body.style.fontSize = map[size];
+    }
+    // Language switcher (placeholder)
+    function changeLanguage(lang) {
+      console.log('Language changed to:', lang);
+    }
+    // Wishlist toggle
+    document.querySelectorAll('.wishlist-btn').forEach(btn => {
+      btn.addEventListener('click', e => {
+        e.stopPropagation();
+        btn.classList.toggle('active');
+        btn.textContent = btn.classList.contains('active') ? '♥' : '♡';
+      });
+    });
+    // Search tab switch
+    document.querySelectorAll('.sw-tab').forEach(tab => {
+      tab.addEventListener('click', () => {
+        document.querySelectorAll('.sw-tab').forEach(t => { t.classList.remove('active'); t.setAttribute('aria-selected','false'); });
+        tab.classList.add('active');
+        tab.setAttribute('aria-selected','true');
+      });
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Property Owner Dashboard | Awesome Assam — ATDC</title>
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    .bar-chart-full { display: flex; align-items: flex-end; gap: 6px; height: 120px; margin-top: var(--s-4); }
+    .bar-chart-full .bar { flex: 1; border-radius: 4px 4px 0 0; position: relative; min-width: 24px; transition: opacity var(--t-fast); }
+    .bar:hover { opacity: .85; }
+    .bar-label { position: absolute; bottom: -20px; left: 50%; transform: translateX(-50%); font-size: 11px; color: var(--clr-text-muted); white-space: nowrap; }
+    .bar-val { position: absolute; top: -20px; left: 50%; transform: translateX(-50%); font-size: 11px; font-weight: 700; color: var(--clr-text-main); white-space: nowrap; }
+    .chart-wrap { padding-bottom: var(--s-6); }
+    .room-toggle-row { display: flex; justify-content: space-between; align-items: center; padding: var(--s-4) 0; border-bottom: 1px solid var(--clr-border); }
+    .room-toggle-row:last-child { border-bottom: none; }
+    .room-info { display: flex; align-items: center; gap: var(--s-4); }
+    .room-thumb { width: 60px; height: 44px; object-fit: cover; border-radius: var(--r-sm); }
+    .toggle-switch { position: relative; width: 48px; height: 26px; }
+    .toggle-switch input { opacity: 0; width: 0; height: 0; }
+    .toggle-slider { position: absolute; cursor: pointer; inset: 0; background: var(--clr-border); border-radius: 26px; transition: .3s; }
+    .toggle-slider::before { content: ''; position: absolute; height: 20px; width: 20px; left: 3px; bottom: 3px; background: white; border-radius: 50%; transition: .3s; }
+    input:checked + .toggle-slider { background: var(--clr-primary); }
+    input:checked + .toggle-slider::before { transform: translateX(22px); }
+    .booking-row { display: flex; justify-content: space-between; align-items: center; padding: var(--s-4) 0; border-bottom: 1px solid var(--clr-border); }
+    .booking-row:last-child { border-bottom: none; }
+    .quick-actions { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--s-4); margin-bottom: var(--s-6); }
+    .quick-action { background: white; border: 1px solid var(--clr-border); border-radius: var(--r-lg); padding: var(--s-5); text-align: center; cursor: pointer; transition: var(--t-fast); }
+    .quick-action:hover { border-color: var(--clr-primary); background: #F0F8F4; }
+    .quick-action__icon { font-size: 28px; margin-bottom: var(--s-2); }
+    .quick-action__label { font-size: 13px; font-weight: 600; }
+    .occ-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; }
+    .occ-day { aspect-ratio: 1; border-radius: 4px; display: flex; align-items: center; justify-content: center; font-size: 10px; font-weight: 700; }
+    .occ-day.available { background: #DCFCE7; color: #166534; }
+    .occ-day.booked { background: var(--clr-primary); color: white; }
+    .occ-day.blackout { background: var(--clr-border); color: var(--clr-text-light); }
+    .occ-day.today { outline: 2px solid var(--clr-accent); }
+    .review-mini { padding: var(--s-4); border: 1px solid var(--clr-border); border-radius: var(--r-md); margin-bottom: var(--s-3); }
+  </style>
+</head>
+<body>
+
+  <!-- GOV BAR -->
+  <div class="gov-bar">
+    <div class="gov-bar__inner">
+      <div class="gov-bar__logo">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/5/55/Emblem_of_India.svg" alt="Government of India Emblem" class="gov-bar__emblem">
+        <span>Government of Assam</span><span class="gov-bar__sep">|</span><span class="gov-bar__dept" title="Department of Tourism &amp; Assam Tourism Development Corporation">Dept. of Tourism &amp; ATDC</span>
+      </div>
+      <div class="gov-bar__controls">
+        <div class="gov-bar__a11y"><button class="a11y-btn" onclick="setFont('small')">A-</button><button class="a11y-btn" onclick="setFont('normal')">A</button><button class="a11y-btn" onclick="setFont('large')">A+</button></div>
+        <div class="gov-bar__lang"><select aria-label="Language"><option>English</option><option>অসমীয়া</option></select></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- NAV -->
+  <nav class="main-nav">
+    <div class="main-nav__inner">
+      <a href="index.html" class="main-nav__logo"><div><span>Awesome<span> Assam</span></span><span class="main-nav__logo-sub">Property Owner Portal</span></div></a>
+      <div style="font-size:13px;color:var(--clr-text-muted)">ATDC License: <strong>ATDC/KZR/2024/0089</strong> · Valid until Mar 2027</div>
+      <div class="main-nav__actions"><a href="#" class="btn btn-ghost btn-sm">Help</a><a href="index.html" class="btn btn-outline btn-sm">Sign Out</a></div>
+    </div>
+  </nav>
+
+  <div class="dash-layout">
+    <!-- SIDEBAR -->
+    <aside class="dash-sidebar">
+      <div class="dash-sidebar__logo">
+        <h2>Kaziranga Safari Lodge</h2>
+        <p>Owner: R. Borah · Verified ✓</p>
+      </div>
+      <div class="dash-nav-section">Management</div>
+      <button class="dash-nav-item active" onclick="showOwnerTab('overview',this)"><span class="dash-nav-icon">📊</span> Overview</button>
+      <button class="dash-nav-item" onclick="showOwnerTab('bookings',this)"><span class="dash-nav-icon">🗓️</span> Bookings</button>
+      <button class="dash-nav-item" onclick="showOwnerTab('rooms',this)"><span class="dash-nav-icon">🛏️</span> Rooms &amp; Availability</button>
+      <button class="dash-nav-item" onclick="showOwnerTab('analytics',this)"><span class="dash-nav-icon">📈</span> Analytics &amp; Revenue</button>
+      <div class="dash-nav-section">Property</div>
+      <button class="dash-nav-item" onclick="showOwnerTab('listing',this)"><span class="dash-nav-icon">🏨</span> Edit Listing</button>
+      <button class="dash-nav-item" onclick="showOwnerTab('reviews',this)"><span class="dash-nav-icon">⭐</span> Guest Reviews</button>
+      <div class="dash-nav-section">Compliance</div>
+      <a class="dash-nav-item" href="#"><span class="dash-nav-icon">📄</span> ATDC License</a>
+      <a class="dash-nav-item" href="#"><span class="dash-nav-icon">✅</span> Inspection Reports</a>
+    </aside>
+
+    <!-- MAIN -->
+    <main class="dash-main" id="main-content">
+
+      <!-- OVERVIEW -->
+      <div id="tab-overview">
+        <div class="dash-header">
+          <h1>Welcome back, R. Borah</h1>
+          <p>Overview for Kaziranga Safari Lodge · July 2026</p>
+        </div>
+        <!-- STATS -->
+        <div class="grid-4 mb-6">
+          <div class="stat-card"><div class="stat-label">Total Bookings</div><div class="stat-value">142</div><div class="stat-delta up">↑ 12% vs last month</div></div>
+          <div class="stat-card stat-card--accent"><div class="stat-label">Revenue (July)</div><div class="stat-value">₹4.85L</div><div class="stat-delta up">↑ 18%</div></div>
+          <div class="stat-card stat-card--blue"><div class="stat-label">Occupancy Rate</div><div class="stat-value">88%</div><div class="stat-delta up">↑ 5%</div></div>
+          <div class="stat-card"><div class="stat-label">Avg. Rating</div><div class="stat-value">4.9★</div><div class="stat-delta up">89 reviews</div></div>
+        </div>
+        <!-- QUICK ACTIONS -->
+        <div class="quick-actions">
+          <div class="quick-action" onclick="showOwnerTab('rooms',null)"><div class="quick-action__icon">🔄</div><div class="quick-action__label">Update Availability</div></div>
+          <div class="quick-action"><div class="quick-action__icon">💰</div><div class="quick-action__label">Update Pricing</div></div>
+          <div class="quick-action"><div class="quick-action__icon">📸</div><div class="quick-action__label">Upload Photos</div></div>
+          <div class="quick-action"><div class="quick-action__icon">💳</div><div class="quick-action__label">Request Payout</div></div>
+        </div>
+        <!-- CHART + RECENT BOOKINGS side by side -->
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:var(--s-6)">
+          <div style="background:white;border:1px solid var(--clr-border);border-radius:var(--r-xl);padding:var(--s-6)">
+            <h3 style="font-size:14px;font-weight:700;margin-bottom:var(--s-2)">Revenue — July 2026</h3>
+            <p style="font-size:12px;color:var(--clr-text-muted)">Daily revenue in ₹</p>
+            <div class="chart-wrap">
+              <div class="bar-chart-full">
+                <div class="bar" style="height:60%;background:var(--clr-primary);opacity:.6"><span class="bar-val">₹15K</span><span class="bar-label">Mon</span></div>
+                <div class="bar" style="height:80%;background:var(--clr-primary);opacity:.8"><span class="bar-val">₹19K</span><span class="bar-label">Tue</span></div>
+                <div class="bar" style="height:70%;background:var(--clr-primary);opacity:.7"><span class="bar-val">₹16K</span><span class="bar-label">Wed</span></div>
+                <div class="bar" style="height:100%;background:var(--clr-primary)"><span class="bar-val">₹24K</span><span class="bar-label">Thu</span></div>
+                <div class="bar" style="height:90%;background:var(--clr-primary);opacity:.9"><span class="bar-val">₹22K</span><span class="bar-label">Fri</span></div>
+                <div class="bar" style="height:85%;background:var(--clr-accent);opacity:.9"><span class="bar-val">₹20K</span><span class="bar-label">Sat</span></div>
+                <div class="bar" style="height:75%;background:var(--clr-accent);opacity:.8"><span class="bar-val">₹18K</span><span class="bar-label">Sun</span></div>
+              </div>
+            </div>
+          </div>
+          <div style="background:white;border:1px solid var(--clr-border);border-radius:var(--r-xl);padding:var(--s-6)">
+            <h3 style="font-size:14px;font-weight:700;margin-bottom:var(--s-4)">Recent Bookings</h3>
+            <div class="booking-row">
+              <div><div style="font-size:14px;font-weight:600">J. Sharma · 2 Guests</div><div style="font-size:12px;color:var(--clr-text-muted)">Jungle Deluxe · 26–28 Aug</div></div>
+              <span class="status-badge status-confirmed">Confirmed</span>
+            </div>
+            <div class="booking-row">
+              <div><div style="font-size:14px;font-weight:600">A. Das · 4 Guests</div><div style="font-size:12px;color:var(--clr-text-muted)">Safari Suite · 27–30 Aug</div></div>
+              <span class="status-badge status-confirmed">Confirmed</span>
+            </div>
+            <div class="booking-row">
+              <div><div style="font-size:14px;font-weight:600">M. Khan · 2 Guests</div><div style="font-size:12px;color:var(--clr-text-muted)">Jungle Deluxe · 28–31 Aug</div></div>
+              <span class="status-badge status-pending">Pending</span>
+            </div>
+            <a href="#" onclick="showOwnerTab('bookings',null)" style="font-size:13px;color:var(--clr-primary);display:block;margin-top:var(--s-4)">View all bookings →</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- BOOKINGS TAB -->
+      <div id="tab-bookings" style="display:none">
+        <div class="dash-header"><h1>Bookings</h1><p>Manage incoming and past reservations</p></div>
+        <div class="tabs">
+          <button class="tab-btn active">All (18)</button>
+          <button class="tab-btn">Upcoming (5)</button>
+          <button class="tab-btn">Pending (2)</button>
+          <button class="tab-btn">Completed (10)</button>
+          <button class="tab-btn">Cancelled (1)</button>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Booking ID</th><th>Guest</th><th>Room</th>
+                <th>Check-in</th><th>Check-out</th><th>Amount</th><th>Status</th><th>Actions</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td style="font-weight:600">ASM-KZR-84921</td><td>Rahul Sharma</td><td>Jungle Deluxe</td><td>15 Aug</td><td>18 Aug</td><td>₹14,817</td><td><span class="status-badge status-confirmed">Confirmed</span></td><td><button class="btn btn-ghost btn-sm">View</button></td></tr>
+              <tr><td style="font-weight:600">ASM-KZR-84922</td><td>Priya Nair</td><td>Safari Suite</td><td>20 Aug</td><td>24 Aug</td><td>₹31,200</td><td><span class="status-badge status-confirmed">Confirmed</span></td><td><button class="btn btn-ghost btn-sm">View</button></td></tr>
+              <tr><td style="font-weight:600">ASM-KZR-84923</td><td>Ahmad Khan</td><td>Jungle Deluxe</td><td>28 Aug</td><td>31 Aug</td><td>₹12,600</td><td><span class="status-badge status-pending">Pending</span></td><td><button class="btn btn-primary btn-sm">Confirm</button></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- ROOMS TAB -->
+      <div id="tab-rooms" style="display:none">
+        <div class="dash-header"><h1>Rooms &amp; Availability</h1><p>Toggle availability and set blackout dates</p></div>
+        <div style="background:white;border:1px solid var(--clr-border);border-radius:var(--r-xl);padding:var(--s-6);margin-bottom:var(--s-5)">
+          <h3 style="font-size:15px;font-weight:700;margin-bottom:var(--s-5)">Room Availability Toggle</h3>
+          <div class="room-toggle-row">
+            <div class="room-info"><img src="assets/hero-kaziranga.png" alt="Jungle Deluxe" class="room-thumb"><div><div style="font-weight:600">Jungle View Deluxe</div><div style="font-size:12px;color:var(--clr-text-muted)">₹4,200/night · Max 2 guests</div></div></div>
+            <label class="toggle-switch" aria-label="Toggle Jungle View Deluxe availability"><input type="checkbox" checked><span class="toggle-slider"></span></label>
+          </div>
+          <div class="room-toggle-row">
+            <div class="room-info"><img src="assets/resort-sivasagar.png" alt="Safari Suite" class="room-thumb"><div><div style="font-weight:600">Safari Suite</div><div style="font-size:12px;color:var(--clr-text-muted)">₹7,800/night · Max 4 guests</div></div></div>
+            <label class="toggle-switch" aria-label="Toggle Safari Suite availability"><input type="checkbox" checked><span class="toggle-slider"></span></label>
+          </div>
+          <div class="room-toggle-row">
+            <div class="room-info"><img src="assets/homestay-majuli.png" alt="Eco Cottage" class="room-thumb"><div><div style="font-weight:600">Eco Riverside Cottage</div><div style="font-size:12px;color:var(--clr-text-muted)">₹3,200/night · Max 2 guests</div></div></div>
+            <label class="toggle-switch" aria-label="Toggle Eco Cottage availability"><input type="checkbox"><span class="toggle-slider"></span></label>
+          </div>
+        </div>
+        <div style="background:white;border:1px solid var(--clr-border);border-radius:var(--r-xl);padding:var(--s-6)">
+          <h3 style="font-size:15px;font-weight:700;margin-bottom:var(--s-4)">Availability Calendar — August 2026</h3>
+          <div style="display:flex;gap:var(--s-5);font-size:11px;font-weight:700;margin-bottom:var(--s-3)">
+            <span style="display:flex;align-items:center;gap:6px"><span style="width:14px;height:14px;background:#DCFCE7;border-radius:3px;display:inline-block"></span>Available</span>
+            <span style="display:flex;align-items:center;gap:6px"><span style="width:14px;height:14px;background:var(--clr-primary);border-radius:3px;display:inline-block"></span>Booked</span>
+            <span style="display:flex;align-items:center;gap:6px"><span style="width:14px;height:14px;background:var(--clr-border);border-radius:3px;display:inline-block"></span>Blackout</span>
+          </div>
+          <div style="display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-bottom:var(--s-2)">
+            <div style="font-size:11px;font-weight:700;color:var(--clr-text-muted);text-align:center">Sun</div><div style="font-size:11px;font-weight:700;color:var(--clr-text-muted);text-align:center">Mon</div><div style="font-size:11px;font-weight:700;color:var(--clr-text-muted);text-align:center">Tue</div><div style="font-size:11px;font-weight:700;color:var(--clr-text-muted);text-align:center">Wed</div><div style="font-size:11px;font-weight:700;color:var(--clr-text-muted);text-align:center">Thu</div><div style="font-size:11px;font-weight:700;color:var(--clr-text-muted);text-align:center">Fri</div><div style="font-size:11px;font-weight:700;color:var(--clr-text-muted);text-align:center">Sat</div>
+          </div>
+          <div class="occ-grid">
+            <div class="occ-day available">1</div><div class="occ-day available">2</div><div class="occ-day booked">3</div><div class="occ-day booked">4</div><div class="occ-day booked">5</div><div class="occ-day available">6</div><div class="occ-day available">7</div>
+            <div class="occ-day available">8</div><div class="occ-day blackout">9</div><div class="occ-day blackout">10</div><div class="occ-day available">11</div><div class="occ-day available">12</div><div class="occ-day booked">13</div><div class="occ-day booked">14</div>
+            <div class="occ-day booked">15</div><div class="occ-day booked">16</div><div class="occ-day booked">17</div><div class="occ-day booked today">18</div><div class="occ-day available">19</div><div class="occ-day available">20</div><div class="occ-day booked">21</div>
+            <div class="occ-day booked">22</div><div class="occ-day booked">23</div><div class="occ-day booked">24</div><div class="occ-day available">25</div><div class="occ-day available">26</div><div class="occ-day booked">27</div><div class="occ-day booked">28</div>
+            <div class="occ-day booked">29</div><div class="occ-day booked">30</div><div class="occ-day available">31</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ANALYTICS TAB -->
+      <div id="tab-analytics" style="display:none">
+        <div class="dash-header"><h1>Analytics &amp; Revenue</h1><p>Performance metrics for Kaziranga Safari Lodge</p></div>
+        <div class="grid-4 mb-6">
+          <div class="stat-card"><div class="stat-label">Revenue (YTD)</div><div class="stat-value">₹38.5L</div><div class="stat-delta up">↑ 22% vs last year</div></div>
+          <div class="stat-card stat-card--accent"><div class="stat-label">Total Payout</div><div class="stat-value">₹35.2L</div></div>
+          <div class="stat-card stat-card--blue"><div class="stat-label">Avg. Stay</div><div class="stat-value">2.8 nights</div></div>
+          <div class="stat-card"><div class="stat-label">Repeat Guests</div><div class="stat-value">34%</div><div class="stat-delta up">↑ 8%</div></div>
+        </div>
+        <div class="alert alert-info mb-6"><span>ℹ️</span><span style="font-size:13px">Revenue is processed and transferred by ATDC within 3 working days of guest check-out. All transactions are auditable.</span></div>
+        <div style="background:white;border:1px solid var(--clr-border);border-radius:var(--r-xl);padding:var(--s-6)">
+          <h3 style="margin-bottom:var(--s-3);font-size:15px;font-weight:700">Guest Origin (Top 5 States)</h3>
+          <div style="display:flex;flex-direction:column;gap:var(--s-4)">
+            <div><div style="display:flex;justify-content:space-between;font-size:13px;margin-bottom:4px"><span>Assam</span><span>32%</span></div><div class="progress"><div class="progress__bar" style="width:32%"></div></div></div>
+            <div><div style="display:flex;justify-content:space-between;font-size:13px;margin-bottom:4px"><span>Delhi NCR</span><span>24%</span></div><div class="progress"><div class="progress__bar" style="width:24%"></div></div></div>
+            <div><div style="display:flex;justify-content:space-between;font-size:13px;margin-bottom:4px"><span>West Bengal</span><span>18%</span></div><div class="progress"><div class="progress__bar" style="width:18%"></div></div></div>
+            <div><div style="display:flex;justify-content:space-between;font-size:13px;margin-bottom:4px"><span>Maharashtra</span><span>14%</span></div><div class="progress"><div class="progress__bar" style="width:14%"></div></div></div>
+            <div><div style="display:flex;justify-content:space-between;font-size:13px;margin-bottom:4px"><span>International</span><span>12%</span></div><div class="progress"><div class="progress__bar" style="width:12%;background:var(--clr-accent)"></div></div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- REVIEWS TAB -->
+      <div id="tab-reviews" style="display:none">
+        <div class="dash-header"><h1>Guest Reviews</h1><p>Manage and respond to reviews from verified guests</p></div>
+        <div class="review-mini">
+          <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:var(--s-3)">
+            <div><strong style="font-size:14px">Rahul Sharma</strong> · <span style="font-size:12px;color:var(--clr-text-muted)">Booking #ASM-KZR-84899</span></div>
+            <div class="stars"><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span></div>
+          </div>
+          <p style="font-size:13px;color:var(--clr-text-muted)">"Absolutely phenomenal experience! The elephant safari at dawn was life-changing. Highly recommend booking through the official portal."</p>
+          <button class="btn btn-outline btn-sm" style="margin-top:var(--s-3)">Reply to Review</button>
+        </div>
+        <div class="review-mini">
+          <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:var(--s-3)">
+            <div><strong style="font-size:14px">Priya Nair</strong> · <span style="font-size:12px;color:var(--clr-text-muted)">Booking #ASM-KZR-84902</span></div>
+            <div class="stars"><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star empty">★</span></div>
+          </div>
+          <p style="font-size:13px;color:var(--clr-text-muted)">"Great stay for the family. Kids loved it. UPI payment was seamless. Would've been perfect if Wi-Fi were faster."</p>
+          <button class="btn btn-outline btn-sm" style="margin-top:var(--s-3)">Reply to Review</button>
+        </div>
+      </div>
+
+      <!-- LISTING TAB -->
+      <div id="tab-listing" style="display:none">
+        <div class="dash-header"><h1>Edit Property Listing</h1><p>Update your property details visible to tourists on the portal</p></div>
+        <div style="background:white;border:1px solid var(--clr-border);border-radius:var(--r-xl);padding:var(--s-6)">
+          <div class="form-group mb-4"><label class="form-label">Property Name</label><input class="form-control" value="Kaziranga Safari Lodge"></div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:var(--s-4)">
+            <div class="form-group mb-4"><label class="form-label">District</label><select class="form-control"><option>Golaghat</option><option>Jorhat</option><option>Nagaon</option></select></div>
+            <div class="form-group mb-4"><label class="form-label">Property Category</label><select class="form-control"><option>Eco Resort</option><option>Hotel</option><option>Homestay</option></select></div>
+          </div>
+          <div class="form-group mb-4"><label class="form-label">Description</label><textarea class="form-control" rows="4">Kaziranga Safari Lodge is a premier eco-resort situated at the edge of Kaziranga National Park, a UNESCO World Heritage Site...</textarea></div>
+          <button class="btn btn-primary">Save Changes (Pending ATDC Review)</button>
+          <div class="alert alert-warning" style="margin-top:var(--s-4)"><span>⚠️</span><span style="font-size:13px">Property listing changes require re-verification by ATDC before going live. Estimated review time: 2–3 working days.</span></div>
+        </div>
+      </div>
+
+    </main>
+  </div>
+
+  <footer class="gov-footer">
+    <div class="gov-footer__bottom"><div class="gov-footer__bottom-inner">
+      <span>&copy; 2026 ATDC | Government of Assam.</span>
+      <div style="display:flex;gap:24px"><a href="#">Privacy</a><a href="#">Accessibility</a></div>
+    </div></div>
+  </footer>
+
+  <script>
+    function setFont(s){document.body.style.fontSize={small:'13px',normal:'15px',large:'18px'}[s];}
+    function showOwnerTab(name, btn) {
+      ['overview','bookings','rooms','analytics','listing','reviews'].forEach(t=>{
+        const el=document.getElementById('tab-'+t);
+        if(el) el.style.display = t===name?'block':'none';
+      });
+      document.querySelectorAll('.dash-nav-item').forEach(b=>b.classList.remove('active'));
+      if(btn) btn.classList.add('active');
+    }
+    document.querySelectorAll('.tabs .tab-btn').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.tabs .tab-btn').forEach(x=>x.classList.remove('active'));b.classList.add('active');}));
+  </script>
+</body>
+</html>

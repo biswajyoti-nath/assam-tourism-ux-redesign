@@ -1,0 +1,320 @@
+/* Header */
+.month-header {
+  text-align: center;
+  margin-bottom: 20px;
+  margin-top: 20px;
+}
+
+.month-header h2 {
+  font-size: 1.6rem;
+  color: #FFC60C;
+    font-weight: 500;
+    text-align: center;
+}
+
+.tab-content .month-text p{
+  font-size: 1rem;
+  color: #333;
+  font-weight: 400;
+  text-align: center;
+  padding-bottom: 15px;
+}
+
+/* Tabs Container */
+.tabs-container {
+  display: flex;
+  justify-content: center; 
+  margin-bottom: 20px;
+  width: 100%;
+}
+
+/* Tabs Wrapper */
+.tabs {
+  display: flex;
+  flex-wrap: wrap; 
+  justify-content: center; 
+  gap: 8px; 
+  max-width: 1140px;
+  width: 100%;
+}
+
+.tab-button {
+  padding: 0px 0px;
+  background: #f5f5f5;
+  border: none;
+  cursor: pointer;
+  border-radius: 0px;
+  font-size: 1rem;
+  transition: all 0.3s ease;
+  min-width: 100px; 
+  text-align: center;
+}
+
+.tab-button.active,
+.tab-button:hover {
+  background: #FFC60C;
+  color: #000;
+}
+
+
+/* Tab Content */
+.tab-content {
+  display: none;
+}
+
+.tab-content.active {
+  display: block;
+}
+
+/* Tile Grid */
+.tile-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr); 
+  gap: 10px;
+  max-width: 1140px;
+  margin: 0 auto;
+  justify-items: center;
+}
+
+/* Individual Tile */
+.tile {
+  width: 100%;
+  max-width: 350px; 
+  position: relative;
+  height: 450px;
+  border-radius: 1px;
+  overflow: hidden;
+  background-size: cover;
+  background-position: center;
+  cursor: pointer;
+  transition: transform 0.3s ease;
+}
+
+.tile:hover {
+  transform: scale(1.01);
+}
+
+
+.tile .overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to top, 
+    rgba(0, 0, 0, 1),   
+    rgba(0, 0, 0, 1),  
+    rgba(0, 0, 0, 0.2), 
+    rgba(0, 0, 0, 0)
+  );
+  z-index: 1;
+}
+
+
+/* Date Badge */
+.date-badge {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  background: rgba(0, 0, 0, 0.3);
+  color: #fff;
+  padding: 6px 12px;
+  font-size: 0.9rem;
+  font-weight: bold;
+  border-radius: 2px;
+  z-index: 2;
+}
+
+/* Content at Bottom */
+.tile-content {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 15px;
+  color: #fff;
+  z-index: 2;
+}
+
+.tile-content h3 {
+  font-size: 1.2rem;
+  margin-bottom: 8px;
+    color: #FFC60C;
+}
+
+.tile-content p {
+  font-size: 0.8rem;
+  margin-bottom: 10px;
+  line-height: 1.4;
+}
+
+.tile-content li{
+  font-size: 0.8rem;
+  margin-bottom: 10px;
+  line-height: 1.4;
+}
+
+
+.tile-content .location {
+  font-size: 0.8rem;
+  opacity: 0.9;
+}
+
+/* No Data Message */
+.no-data {
+  text-align: center;
+  font-size: 1rem;
+  color: #777;
+  padding: 40px 0;
+}
+
+/* Grouped tile styles */
+
+.grouped-tile {
+  display: flex;
+  gap: 20px;
+  background: #f5f5f5;
+  border-radius: 2px;
+  overflow: hidden;
+  min-height: 350px;
+  width: 100%;
+  align-items: stretch;
+  grid-column: span 4;  
+  box-shadow: 0 2px 8px rgba(0,0,0,0.02);
+}
+
+/* left image*/
+.grouped-image {
+  width: 565px;
+  min-width: 300px;
+  background-size: cover;
+  background-position: center;
+  position: relative;
+}
+
+/* right content */
+.grouped-content {
+  padding: 22px;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  z-index: 2;
+}
+
+.grouped-content h3 {
+  font-size: 1.45rem;
+  color: #FFC60C;
+  margin-bottom: 14px;
+}
+
+.description-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.description-list li {
+  margin-bottom: 10px;
+  font-size: 0.95rem;
+  line-height: 1.5;
+  color: #333;
+}
+
+.grouped-content .location {
+  margin-top: 12px;
+  font-size: 0.9rem;
+  color: #555;
+}
+
+/* =========================
+   Sub Tabs inside Hill Districts
+   ========================= */
+.sub-tabs-container {
+  margin-top: 20px;
+}
+
+.sub-tabs {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+
+.sub-tab-button {
+  padding: 6px 16px;
+  background: #eee;
+  border: none;
+  border-radius: 2px;
+  cursor: pointer;
+  font-size: 0.95rem;
+  transition: all 0.3s ease;
+}
+
+.sub-tab-button.active,
+.sub-tab-button:hover {
+  background: #FFC60C;
+  color: #000;
+}
+
+.sub-tab-content {
+  display: none;
+}
+
+.sub-tab-content.active {
+  display: block;
+}
+
+/* Responsive Fix */
+@media (max-width: 480px) {
+  .date-badge {
+    font-size: 0.8rem;
+    padding: 4px 8px;
+  }
+
+  .tile-content h3 {
+    font-size: 1rem;
+  }
+
+  .tile-content p {
+    font-size: 0.85rem;
+  }
+
+  .tile-grid {
+    grid-template-columns: 1fr; 
+  }
+
+  .grouped-tile {
+    grid-column: span 1;
+    flex-direction: column;
+  }
+
+  .grouped-image {
+    width: 100%;
+    min-width: auto;
+    height: 250px;
+  }
+
+  .grouped-content {
+    padding: 16px;
+  }
+    
+    tab-content .month-text {
+    max-width: 95%;
+  }
+  .tab-content .month-text p {
+    font-size: 0.8rem;
+    padding-bottom: 20px;
+      max-width: 100%;
+  }
+     .sub-tabs {
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .sub-tab-button {
+    width: 100%;
+    max-width: 300px;
+    text-align: center;
+  }
+}
